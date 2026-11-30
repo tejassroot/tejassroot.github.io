@@ -1,21 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Terminal, Shield, FileText } from 'lucide-react';
 
 interface NavbarProps {
   onOpenResume: () => void;
+  onOpenTerminal?: () => void;
 }
 
 const navLinks = [
-  { name: 'ABOUT', href: '#about' },
-  { name: 'EXPERIENCE', href: '#experience' },
-  { name: 'PROJECTS', href: '#projects' },
-  { name: 'METHODOLOGY', href: '#methodology' },
-  { name: 'RESEARCH', href: '#research' },
-  { name: 'SKILLS', href: '#skills' },
-  { name: 'CONTACT', href: '#contact' },
+  { name: 'ABOUT', href: '#about', code: '01' },
+  { name: 'EXPERIENCE', href: '#experience', code: '02' },
+  { name: 'PROJECTS', href: '#projects', code: '03' },
+  { name: 'METHODOLOGY', href: '#methodology', code: '04' },
+  { name: 'SKILLS', href: '#skills', code: '05' },
+  { name: 'RESEARCH', href: '#research', code: '06' },
+  { name: 'CREDENTIALS', href: '#certifications', code: '07' },
+  { name: 'CONTACT', href: '#contact', code: '08' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -24,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = ['about', 'experience', 'projects', 'methodology', 'research', 'skills', 'contact'];
+      const sections = ['about', 'experience', 'projects', 'methodology', 'skills', 'research', 'certifications', 'contact'];
       const scrollPosition = window.scrollY + 250;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -45,23 +47,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#090a0c]/85 backdrop-blur-md border-b border-white/10 py-3.5'
-            : 'bg-transparent py-6'
+            ? 'bg-[#05070a]/85 backdrop-blur-xl border-b border-cyan-500/15 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
+            : 'bg-transparent py-5 sm:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between">
           
-          {/* Brand Name / Minimal Monogram */}
+          {/* Brand Monogram & Live Status */}
           <a
             href="#"
-            className="group flex items-center gap-2 text-white font-mono text-sm tracking-[0.2em] uppercase font-bold focus:outline-none"
+            className="group flex items-center gap-3 text-white focus:outline-none"
           >
-            <span>TEJAS THORAT</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 opacity-80 group-hover:opacity-100 transition-opacity"></span>
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center font-mono text-xs font-bold text-emerald-400 group-hover:border-cyan-400 group-hover:text-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,255,157,0.4)] transition-all">
+              TT
+            </div>
+            <div className="flex flex-col">
+              <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-white group-hover:text-emerald-300 transition-colors">
+                TEJAS THORAT
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[9px] font-mono text-neutral-400 tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] animate-pulse"></span>
+                <span>SEC // PENETRATION TESTER</span>
+              </span>
+            </div>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-[11px] font-mono tracking-[0.2em]">
+          {/* Desktop Nav Links with Cyber HUD Brackets */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[11px] font-mono tracking-[0.18em]">
             {navLinks.map((link) => {
               const sectionId = link.href.substring(1);
               const isActive = activeSection === sectionId;
@@ -70,43 +82,58 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`relative py-1 transition-colors duration-200 uppercase ${
+                  className={`relative py-1 transition-all duration-200 uppercase flex items-center gap-1 group ${
                     isActive
-                      ? 'text-white font-semibold'
-                      : 'text-neutral-400 hover:text-neutral-200'
+                      ? 'text-[#00ff9d] font-semibold drop-shadow-[0_0_8px_rgba(0,255,157,0.5)]'
+                      : 'text-neutral-400 hover:text-white'
                   }`}
                 >
-                  {link.name}
+                  <span className="text-[9px] text-neutral-600 group-hover:text-cyan-400 font-mono transition-colors">
+                    {link.code}
+                  </span>
+                  <span>{link.name}</span>
                   {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-emerald-400" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full" />
                   )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Action: Minimal Resume Trigger */}
-          <div className="hidden md:flex items-center gap-5">
+          {/* Right Action Buttons */}
+          <div className="hidden sm:flex items-center gap-3">
+            {onOpenTerminal && (
+              <button
+                onClick={onOpenTerminal}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono tracking-wider uppercase text-neutral-300 hover:text-cyan-300 bg-white/5 hover:bg-cyan-500/10 border border-white/10 hover:border-cyan-500/40 transition-all cursor-pointer group"
+                title="Launch Terminal"
+              >
+                <Terminal className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
+                <span>TERMINAL</span>
+              </button>
+            )}
+
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1 text-[11px] font-mono tracking-[0.2em] uppercase text-neutral-300 hover:text-emerald-400 transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[11px] font-mono tracking-[0.15em] uppercase font-semibold text-[#05070a] bg-gradient-to-r from-[#00ff9d] to-[#00f0ff] hover:opacity-95 transition-all shadow-[0_0_20px_-3px_rgba(0,255,157,0.5)] cursor-pointer group"
             >
+              <FileText className="w-3.5 h-3.5" />
               <span>RESUME</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden items-center gap-4">
+          <div className="flex lg:hidden items-center gap-2.5">
             <button
               onClick={onOpenResume}
-              className="text-[11px] font-mono tracking-wider text-emerald-400 uppercase font-semibold"
+              className="text-[10px] font-mono tracking-wider px-2.5 py-1 rounded bg-[#00ff9d]/10 text-[#00ff9d] border border-[#00ff9d]/30 font-semibold"
             >
               RESUME
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-neutral-300 hover:text-white focus:outline-none"
+              className="p-2 text-neutral-300 hover:text-white rounded-lg bg-white/5 border border-white/10 focus:outline-none"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -116,41 +143,49 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         </div>
       </header>
 
-      {/* Elegant Full-Screen Mobile Drawer */}
+      {/* Cyber Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#090a0c] pt-28 px-8 pb-12 flex flex-col justify-between md:hidden animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-40 bg-[#05070a]/98 backdrop-blur-2xl pt-24 px-6 pb-10 flex flex-col justify-between lg:hidden animate-in fade-in duration-200">
           <div className="space-y-6">
-            <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-neutral-400 pb-4 border-b border-white/10">
-              NAVIGATION INDEX
+            <div className="flex items-center justify-between pb-3 border-b border-cyan-500/20 text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-400">
+              <span className="flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5 text-emerald-400" />
+                NAVIGATION DIRECTORY
+              </span>
+              <span className="text-cyan-400">v2.6.0</span>
             </div>
-            <div className="flex flex-col space-y-5">
-              {navLinks.map((link, idx) => (
+
+            <div className="flex flex-col space-y-4">
+              {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-2xl font-sans font-light tracking-tight text-white hover:text-emerald-400 transition-colors flex items-center justify-between"
+                  className="text-xl font-mono font-medium tracking-tight text-white hover:text-emerald-400 transition-colors flex items-center justify-between p-2 rounded hover:bg-white/5"
                 >
-                  <span>{link.name}</span>
-                  <span className="text-xs font-mono text-neutral-400">0{idx + 1}</span>
+                  <span className="flex items-center gap-3">
+                    <span className="text-xs font-mono text-cyan-400">{link.code}</span>
+                    <span>{link.name}</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-neutral-500" />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="pt-6 border-t border-white/10 space-y-4">
+          <div className="pt-6 border-t border-white/10 space-y-3 font-mono text-xs">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className="w-full py-3.5 rounded-lg border border-white/15 text-white font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-black font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,255,157,0.3)]"
             >
               <span>VIEW RESUME (PDF)</span>
-              <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+              <ArrowUpRight className="w-4 h-4" />
             </button>
-            <div className="text-center text-[10px] font-mono text-neutral-400">
-              AURANGABAD, MAHARASHTRA, INDIA
+            <div className="text-center text-[10px] text-neutral-500 tracking-wider">
+              TEJAS THORAT • AURANGABAD, MAHARASHTRA, INDIA
             </div>
           </div>
         </div>

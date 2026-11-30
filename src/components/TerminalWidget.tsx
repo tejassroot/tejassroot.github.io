@@ -68,27 +68,27 @@ export const TerminalWidget: React.FC = () => {
   };
 
   return (
-    <div className="w-full rounded-xl overflow-hidden bg-[#0a0f19] border border-slate-800/90 shadow-2xl shadow-black/80 font-mono text-xs sm:text-sm text-slate-200">
+    <div className="w-full rounded-xl overflow-hidden bg-[#070b12]/95 border border-cyan-500/30 shadow-[0_0_30px_rgba(0,0,0,0.9)] font-mono text-xs sm:text-sm text-slate-200 hud-bracket-tl hud-bracket-br">
       {/* Terminal Title Bar */}
-      <div className="bg-[#0f1624] px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+      <div className="bg-[#0b121f] px-4 py-2.5 border-b border-cyan-500/20 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-            <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
-            <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00ff9d] inline-block shadow-[0_0_5px_#00ff9d]"></span>
           </div>
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono ml-2">
-            <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-slate-300">tejas@sec-box</span>
-            <span className="text-slate-600">:</span>
-            <span className="text-cyan-400">~/profile</span>
+            <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="text-slate-200 font-semibold">tejas@sec-box</span>
+            <span className="text-slate-500">:</span>
+            <span className="text-[#00ff9d]">~/vapt</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopyProfile}
-            className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-slate-200 text-[11px] transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] border border-slate-700 transition-colors cursor-pointer"
             title="Copy Status Block"
           >
             {copied ? (
@@ -192,16 +192,16 @@ export const TerminalWidget: React.FC = () => {
       </div>
 
       {/* Terminal Footer Quick Chips */}
-      <div className="bg-[#0b111c] px-4 py-2 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="bg-[#090e17] px-4 py-2.5 border-t border-cyan-500/20 flex flex-wrap items-center gap-1.5 text-[11px]">
         <span className="text-slate-500 flex items-center gap-1 text-[10px] uppercase tracking-wider mr-1">
-          <Sparkles className="w-3 h-3 text-cyan-400" />
+          <Sparkles className="w-3 h-3 text-[#00ff9d]" />
           <span>Quick Run:</span>
         </span>
-        {['tools', 'certs', 'contact', 'help', 'clear'].map((chip) => (
+        {['tools', 'certs', 'awards', 'contact', 'help', 'clear'].map((chip) => (
           <button
             key={chip}
             onClick={() => runQuickChip(chip)}
-            className="px-2 py-0.5 rounded bg-slate-800/70 hover:bg-slate-700 text-slate-300 hover:text-emerald-300 border border-slate-700/60 hover:border-emerald-500/40 transition-colors cursor-pointer"
+            className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-[#00ff9d] border border-slate-700/80 hover:border-[#00ff9d]/40 transition-colors cursor-pointer"
           >
             {chip}
           </button>

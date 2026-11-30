@@ -93,17 +93,17 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto">
       
       {/* Modal Sheet */}
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c0e12] border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden text-neutral-200 font-sans">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#070b13] border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden text-slate-200 font-sans hud-bracket-tl hud-bracket-br">
         
         {/* Top Control Bar */}
-        <div className="px-6 py-4 bg-[#090a0d] border-b border-white/10 flex items-center justify-between no-print">
+        <div className="px-6 py-4 bg-[#090e18] border-b border-cyan-500/20 flex items-center justify-between no-print">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
             <span className="font-mono text-xs tracking-widest uppercase text-white font-bold">
-              TEJAS_THORAT_CV.PDF
+              TEJAS_THORAT_RESUME.PDF
             </span>
           </div>
 
@@ -111,7 +111,7 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
             <a
               href="./Tejas_Thorat_Resume.pdf"
               download="Tejas_Thorat_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-[#00ff9d]/10 text-[#00ff9d] border border-[#00ff9d]/30 hover:bg-[#00ff9d]/20 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>DOWNLOAD PDF</span>
@@ -119,7 +119,7 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-white text-black hover:bg-neutral-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-white text-black hover:bg-slate-200 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>PRINT / SAVE</span>
@@ -127,7 +127,7 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
 
             <button
               onClick={handleCopyText}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase text-neutral-300 hover:text-white border border-white/10 hover:border-white/20 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase text-slate-300 hover:text-white border border-white/10 hover:border-cyan-500/40 transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -144,7 +144,7 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded text-neutral-400 hover:text-white transition-colors cursor-pointer ml-1"
+              className="p-1.5 rounded text-slate-400 hover:text-white transition-colors cursor-pointer ml-1"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -153,7 +153,7 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
         </div>
 
         {/* Formatted Printable Content */}
-        <div className="p-8 sm:p-12 overflow-y-auto space-y-10 scrollbar-thin text-neutral-200 print-document">
+        <div className="p-8 sm:p-12 overflow-y-auto space-y-10 scrollbar-thin text-slate-200 print-document bg-[#060910]">
           
           {/* Header */}
           <div className="border-b border-white/10 pb-8 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
