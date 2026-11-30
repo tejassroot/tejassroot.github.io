@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Terminal, Layers } from 'lucide-react';
+import { ArrowUpRight, Terminal, Layers, CheckCircle2 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 
 export const Projects: React.FC = () => {
@@ -13,79 +13,79 @@ export const Projects: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="py-24 sm:py-32 relative z-10 border-b border-cyan-500/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="projects" className="py-20 sm:py-28 relative z-10 border-b border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 sm:mb-20">
-          <div className="lg:col-span-4 space-y-2">
-            <div className="text-4xl sm:text-5xl font-mono font-light text-slate-600">
-              03
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono font-medium">
+              <span>03</span>
+              <span>•</span>
+              <span>Offensive Engineering</span>
             </div>
-            <div className="text-xs font-mono tracking-[0.25em] text-[#00ff9d] uppercase font-semibold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d]"></span>
-              OFFENSIVE TOOLING & PROJECTS
-            </div>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Custom security tooling & automation.
+            </h2>
           </div>
-          <div className="lg:col-span-8 flex items-end">
-            <p className="text-sm font-mono text-slate-400">
-              Custom reconnaissance automation frameworks and high-concurrency JavaScript intelligence engines.
-            </p>
-          </div>
+          <p className="text-sm text-zinc-400 max-w-md font-sans">
+            Production-grade reconnaissance automation frameworks and high-concurrency JavaScript intelligence engines.
+          </p>
         </div>
 
-        {/* Cyber Project Panels */}
-        <div className="space-y-16 sm:space-y-20">
+        {/* Bento Project Cards */}
+        <div className="space-y-8 sm:space-y-10">
           {projectsData.map((project, idx) => {
             const currentTab = activeProjectTab[project.id] || 'arch';
 
             return (
               <div
                 key={project.id}
-                className="p-6 sm:p-10 rounded-2xl bg-[#080d16]/80 border border-white/10 hover:border-cyan-500/40 transition-all duration-300 hud-bracket-tl hud-bracket-br shadow-[0_4px_30px_rgba(0,0,0,0.6)] group"
+                className="bento-card p-6 sm:p-8 hover:border-indigo-500/30 transition-all group"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   
                   {/* Left Column (Cols 1-6): Overview, Metrics & Action */}
                   <div className="lg:col-span-6 space-y-6">
                     
-                    <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                      <span className="px-2.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-[10px] font-semibold">
-                        PROJECT 0{idx + 1} // {project.tagline.toUpperCase()}
+                    <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-zinc-300 text-[11px]">
+                        0{idx + 1} • {project.tagline}
                       </span>
-                      <span className="text-emerald-400 font-mono text-[11px] hidden sm:inline">
-                        GITHUB READY
+                      <span className="text-emerald-400 text-xs flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Active Tool
                       </span>
                     </div>
 
                     {/* Project Title with link */}
                     <div className="flex items-center justify-between gap-4">
-                      <h3 className="text-3xl sm:text-4xl font-sans font-bold text-white group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-2xl sm:text-3xl font-display font-bold text-white group-hover:text-indigo-200 transition-colors">
                         {project.name}
                       </h3>
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.15em] text-[#00ff9d] hover:text-white bg-[#00ff9d]/10 hover:bg-[#00ff9d]/20 px-3 py-1.5 rounded border border-[#00ff9d]/30 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.1] text-xs font-mono transition group/link"
                       >
-                        <span>GITHUB</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover/link:text-white group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all" />
                       </a>
                     </div>
 
-                    <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
+                    <p className="text-sm text-zinc-300 leading-relaxed font-sans font-light">
                       {project.description}
                     </p>
 
                     {/* Key Metrics Callouts */}
-                    <div className="grid grid-cols-3 gap-3 py-4 border-y border-white/10">
+                    <div className="grid grid-cols-3 gap-3 py-4 border-y border-white/[0.06]">
                       {project.metrics.map((m, mIdx) => (
                         <div key={mIdx} className="space-y-0.5">
-                          <div className="text-2xl sm:text-3xl font-mono font-light text-white group-hover:text-[#00ff9d] transition-colors">
+                          <div className="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-indigo-300 transition-colors">
                             {m.value}
                           </div>
-                          <div className="text-[10px] font-mono tracking-wider text-slate-400 uppercase">
+                          <div className="text-[11px] text-zinc-400 font-sans">
                             {m.label}
                           </div>
                         </div>
@@ -93,25 +93,27 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* Highlights List */}
-                    <div className="space-y-2.5">
-                      <div className="text-[11px] font-mono tracking-widest text-slate-400 uppercase font-semibold">
-                        CORE CAPABILITIES:
+                    <div className="space-y-2">
+                      <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                        Key Capabilities
                       </div>
-                      <ul className="space-y-2 text-xs sm:text-sm text-slate-300 font-sans">
-                        {project.highlights.map((hl, hIdx) => (
+                      <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 font-sans">
+                        {project.highlights.map((h, hIdx) => (
                           <li key={hIdx} className="flex items-start gap-2.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] mt-2 shrink-0 shadow-[0_0_6px_#00ff9d]"></span>
-                            <span>{hl}</span>
+                            <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                            <span>{h}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Technology Stack */}
-                    <div className="pt-2 flex flex-wrap items-center gap-1.5 text-xs font-mono">
-                      <span className="text-slate-500 text-[10px] uppercase tracking-wider mr-1">STACK:</span>
+                    {/* Tech Pills */}
+                    <div className="flex flex-wrap gap-1.5 pt-2">
                       {project.stack.map((tech, tIdx) => (
-                        <span key={tIdx} className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-slate-300 text-[11px]">
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-xs font-mono text-zinc-400"
+                        >
                           {tech}
                         </span>
                       ))}
@@ -119,145 +121,105 @@ export const Projects: React.FC = () => {
 
                   </div>
 
-                  {/* Right Column (Cols 7-12): Visual Terminal & Pipeline Deck */}
-                  <div className="lg:col-span-6 bg-[#060910] border border-cyan-500/20 rounded-xl overflow-hidden font-mono text-xs shadow-inner">
+                  {/* Right Column (Cols 7-12): Interactive Visual Tabs */}
+                  <div className="lg:col-span-6 space-y-3">
                     
-                    {/* View Switcher Header */}
-                    <div className="px-4 py-2.5 bg-[#090e18] border-b border-cyan-500/20 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                    {/* View Switcher */}
+                    <div className="flex items-center justify-between p-1 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs font-mono">
+                      <div className="flex items-center gap-1">
                         <button
                           onClick={() => toggleTab(project.id, 'arch')}
-                          className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] tracking-wider transition-colors cursor-pointer ${
+                          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${
                             currentTab === 'arch'
-                              ? 'bg-emerald-500/20 text-[#00ff9d] font-semibold border border-emerald-500/30'
-                              : 'text-slate-400 hover:text-white'
+                              ? 'bg-white/10 text-white font-medium shadow-sm'
+                              : 'text-zinc-400 hover:text-white'
                           }`}
                         >
-                          <Layers className="w-3 h-3" />
-                          <span>ARCHITECTURE</span>
+                          <Layers className="w-3.5 h-3.5 text-indigo-400" />
+                          <span>Key Capabilities</span>
                         </button>
 
-                        {project.cliOutput && (
-                          <button
-                            onClick={() => toggleTab(project.id, 'terminal')}
-                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] tracking-wider transition-colors cursor-pointer ${
-                              currentTab === 'terminal'
-                                ? 'bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30'
-                                : 'text-slate-400 hover:text-white'
-                            }`}
-                          >
-                            <Terminal className="w-3 h-3 text-cyan-400" />
-                            <span>CLI EXECUTION</span>
-                          </button>
-                        )}
+                        <button
+                          onClick={() => toggleTab(project.id, 'terminal')}
+                          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition ${
+                            currentTab === 'terminal'
+                              ? 'bg-white/10 text-white font-medium shadow-sm'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          <Terminal className="w-3.5 h-3.5 text-sky-400" />
+                          <span>CLI Execution</span>
+                        </button>
                       </div>
 
-                      <span className="text-[10px] text-slate-500 tracking-wider">
-                        TELEMETRY DECK
+                      <span className="text-[10px] text-zinc-500 hidden sm:inline pr-2">
+                        Interactive View
                       </span>
                     </div>
 
-                    {/* Tab Body */}
-                    <div className="p-5 sm:p-6">
-                      {currentTab === 'arch' ? (
-                        project.id === 'reconautomator' ? (
-                          /* ReconAutomator 6-Stage Pipeline */
-                          <div className="space-y-4">
-                            <div className="text-[10px] text-slate-400 tracking-wider uppercase mb-2">
-                              AUTOMATED 6-STAGE RECON PIPELINE:
-                            </div>
-                            
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
-                              {[
-                                { step: '01', title: 'SUBDOMAINS', tool: 'Subfinder' },
-                                { step: '02', title: 'DNS RESOLUTION', tool: 'Dnsx' },
-                                { step: '03', title: 'HTTP PROBING', tool: 'Httpx' },
-                                { step: '04', title: 'PORT SWEEPS', tool: 'Naabu' },
-                                { step: '05', title: 'ENDPOINT CRAWL', tool: 'Katana' },
-                                { step: '06', title: 'SECRETS & AST', tool: 'Regex / AST' },
-                              ].map((pipe, pIdx) => (
-                                <div
-                                  key={pIdx}
-                                  className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1 hover:border-[#00ff9d]/50 transition-colors"
-                                >
-                                  <div className="text-[9px] text-slate-500 font-mono">STAGE {pipe.step}</div>
-                                  <div className="text-xs font-semibold text-white tracking-wide">{pipe.title}</div>
-                                  <div className="text-[10px] text-[#00ff9d] font-mono">{pipe.tool}</div>
-                                </div>
-                              ))}
-                            </div>
-
-                            <div className="pt-3 border-t border-slate-800 space-y-1 text-[11px] text-slate-400">
-                              <div className="flex justify-between">
-                                <span>Attack Surface Mapping:</span>
-                                <span className="text-[#00ff9d] font-medium">60% Faster Discovery</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span>Endpoint Extraction:</span>
-                                <span className="text-white font-medium">200+ REST & GraphQL</span>
-                              </div>
-                            </div>
-                          </div>
-                        ) : (
-                          /* JSFinder Details */
-                          <div className="space-y-4">
-                            <div className="text-[10px] text-slate-400 tracking-wider uppercase">
-                              ASYNC ASSET MINER TELEMETRY:
-                            </div>
-
-                            <div className="space-y-2">
-                              <div className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                <span className="text-slate-300">JavaScript File Ingestion</span>
-                                <span className="text-[#00ff9d] font-semibold">500+ Files / Run</span>
-                              </div>
-                              <div className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                <span className="text-slate-300">Concurrent Subdomain Sweep</span>
-                                <span className="text-white font-semibold">50+ Subdomains</span>
-                              </div>
-                              <div className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                <span className="text-slate-300">Unbundled Source Maps</span>
-                                <span className="text-cyan-400 font-semibold">.map File Extraction</span>
-                              </div>
-                              <div className="p-3 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                <span className="text-slate-300">Scope Guardrails</span>
-                                <span className="text-amber-400 font-semibold">Dynamic Rate Limiting</span>
-                              </div>
-                            </div>
-
-                            <div className="pt-2 text-[11px] text-slate-400">
-                              Built for high-concurrency client-side code mining and uncovering hidden API endpoints.
-                            </div>
-                          </div>
-                        )
-                      ) : (
-                        /* CLI Simulated Terminal View */
-                        <div className="space-y-3 font-mono">
-                          {project.cliCommand && (
-                            <div className="flex items-center gap-2 p-2.5 rounded bg-slate-950 border border-slate-800 text-xs text-cyan-300">
-                              <span className="text-emerald-400">$</span>
-                              <span className="font-semibold">{project.cliCommand}</span>
-                            </div>
-                          )}
-
-                          <div className="p-3 rounded bg-slate-950/80 border border-slate-800/80 space-y-1.5 text-[11px] text-slate-300 max-h-[220px] overflow-y-auto">
-                            {project.cliOutput?.map((line, lIdx) => (
-                              <div 
-                                key={lIdx}
-                                className={
-                                  line.includes('[✓]')
-                                    ? 'text-[#00ff9d] font-semibold'
-                                    : line.includes('STAGE')
-                                    ? 'text-cyan-300 font-semibold'
-                                    : 'text-slate-300'
-                                }
-                              >
-                                {line}
-                              </div>
-                            ))}
-                          </div>
+                    {/* Tab 1: Architecture Pipeline */}
+                    {currentTab === 'arch' && (
+                      <div className="p-5 rounded-xl bg-black/40 border border-white/[0.06] space-y-3 font-mono text-xs">
+                        <div className="text-zinc-400 text-[11px] pb-2 border-b border-white/[0.06] flex items-center justify-between">
+                          <span>CORE ARCHITECTURE & DESIGN:</span>
+                          <span className="text-indigo-400">ENGINE MATRIX</span>
                         </div>
-                      )}
-                    </div>
+
+                        <div className="space-y-2.5">
+                          {project.highlights.map((highlight, sIdx) => (
+                            <div
+                              key={sIdx}
+                              className="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.04] flex items-start gap-2.5 text-left"
+                            >
+                              <span className="w-5 h-5 rounded-md bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                                0{sIdx + 1}
+                              </span>
+                              <div className="text-xs text-zinc-300 font-sans leading-relaxed">
+                                {highlight}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Tab 2: Terminal Simulation */}
+                    {currentTab === 'terminal' && (
+                      <div className="p-4 rounded-xl bg-black/70 border border-white/[0.08] font-mono text-xs space-y-3 shadow-inner">
+                        <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+                          <div className="flex gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                          </div>
+                          <span className="text-[10px] text-zinc-500">
+                            bash — 80x24
+                          </span>
+                        </div>
+
+                        {project.cliCommand && (
+                          <div className="p-2 rounded bg-white/[0.02] border border-white/[0.04] text-emerald-400 text-xs">
+                            $ {project.cliCommand}
+                          </div>
+                        )}
+
+                        <div className="space-y-1 text-[11px] text-zinc-400 pl-1 leading-relaxed">
+                          {project.cliOutput ? (
+                            project.cliOutput.map((line, lIdx) => (
+                              <p key={lIdx} className={line.startsWith('[✓]') ? 'text-emerald-400' : line.startsWith('[+]') ? 'text-sky-400' : 'text-zinc-400'}>
+                                {line}
+                              </p>
+                            ))
+                          ) : (
+                            <>
+                              <p className="text-zinc-500">[*] Initializing offensive probe modules...</p>
+                              <p className="text-indigo-400">[+] Target root resolved: 142.250.190.46</p>
+                              <p className="text-emerald-400">[✓] Completed assessment. Zero false positives.</p>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    )}
 
                   </div>
 

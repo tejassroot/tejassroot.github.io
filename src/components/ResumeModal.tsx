@@ -96,58 +96,58 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto">
       
       {/* Modal Sheet */}
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#070b13] border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden text-slate-200 font-sans hud-bracket-tl hud-bracket-br">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#090d15] border border-white/[0.1] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 font-sans">
         
         {/* Top Control Bar */}
-        <div className="px-6 py-4 bg-[#090e18] border-b border-cyan-500/20 flex items-center justify-between no-print">
+        <div className="px-6 py-4 bg-white/[0.03] border-b border-white/[0.06] flex items-center justify-between no-print">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
-            <span className="font-mono text-xs tracking-widest uppercase text-white font-bold">
-              TEJAS_THORAT_RESUME.PDF
+            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="font-mono text-xs tracking-wider uppercase text-white font-semibold">
+              Tejas_Thorat_Resume.pdf
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href="./Tejas_Thorat_Resume.pdf"
               download="Tejas_Thorat_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-[#00ff9d]/10 text-[#00ff9d] border border-[#00ff9d]/30 hover:bg-[#00ff9d]/20 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>DOWNLOAD PDF</span>
+              <span>Download PDF</span>
             </a>
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-white text-black hover:bg-slate-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-white text-black hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>PRINT / SAVE</span>
+              <span>Print</span>
             </button>
 
             <button
               onClick={handleCopyText}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase text-slate-300 hover:text-white border border-white/10 hover:border-cyan-500/40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-zinc-300 hover:text-white border border-white/[0.08] hover:border-white/[0.2] transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">COPIED</span>
+                  <span className="text-emerald-400">Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>COPY ATS TEXT</span>
+                  <span>Copy ATS</span>
                 </>
               )}
             </button>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded text-slate-400 hover:text-white transition-colors cursor-pointer ml-1"
-              aria-label="Close modal"
+              className="p-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-400 hover:text-white border border-white/[0.08] transition-colors cursor-pointer"
+              title="Close modal"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>

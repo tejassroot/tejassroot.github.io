@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Terminal, Radar, Shield, Award } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Terminal, Shield, Award, CheckCircle2, Globe } from 'lucide-react';
 import { AttackSurfaceVisualizer } from './AttackSurfaceVisualizer';
 import { TerminalWidget } from './TerminalWidget';
 
@@ -8,128 +8,170 @@ interface HeroProps {
   onOpenTerminal?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
-  const [activeHeroTab, setActiveHeroTab] = useState<'surface' | 'terminal'>('surface');
+export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenTerminal }) => {
+  const [activeTab, setActiveTab] = useState<'visualizer' | 'cli'>('visualizer');
 
   return (
-    <section id="hero" className="relative pt-32 sm:pt-40 pb-20 sm:pb-32 overflow-hidden">
-      {/* Ambient Top Glow Orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(0,255,157,0.12),rgba(0,240,255,0.06),transparent_70%)] pointer-events-none blur-3xl -z-10" />
-      <div className="absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section id="hero" className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden">
+      {/* Background Aurora Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-gradient-to-b from-indigo-500/15 via-purple-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-28 right-10 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* 12-Column Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        {/* Main Grid: Editorial Typography + Interactive Bento Visualizer */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          {/* Left Column (Cols 1-7): High-Impact Typography & CTAs */}
-          <div className="lg:col-span-7 space-y-8 text-left">
+          {/* Left Column: Editorial & Impact */}
+          <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
             
-            {/* Cyber HUD Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#0a121d] border border-cyan-500/30 text-cyan-400 font-mono text-xs shadow-[0_0_15px_rgba(0,240,255,0.15)]">
-              <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-ping"></span>
-              <span className="font-semibold tracking-wider text-[11px] text-white">
-                OFFENSIVE SECURITY & VAPT RESEARCHER
+            {/* Status Pill Badge */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs text-zinc-300 backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="text-neutral-500">|</span>
-              <span className="text-emerald-400 text-[10px] tracking-widest hidden sm:inline">
-                CRTA • MCRTA • C3SA
+              <span className="font-medium text-zinc-200">
+                Available for Security Engagements
+              </span>
+              <span className="text-zinc-600">•</span>
+              <span className="text-zinc-400 font-mono text-[11px]">
+                Pune, IN / Remote
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-light tracking-[-0.035em] text-white leading-[1.08]">
-              Finding the critical vulnerabilities <br className="hidden sm:inline" />
-              that <span className="font-semibold bg-gradient-to-r from-[#00ff9d] via-[#38bdf8] to-white bg-clip-text text-transparent glow-text-green">automated scanners miss.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-[1.1]">
+              Securing digital architectures with{' '}
+              <span className="text-shimmer">precision offensive research.</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-xl font-sans leading-[1.7] font-normal">
-              Penetration Tester specializing in deep manual security assessments across <strong>Web Applications</strong>, <strong>APIs</strong>, <strong>Enterprise Networks</strong>, and <strong>Multi-Cloud</strong> environments with actionable, developer-ready remediation.
+            {/* Subtext */}
+            <p className="text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+              Penetration Tester specializing in deep manual security assessments across <strong>Web Applications</strong>, <strong>REST/GraphQL APIs</strong>, and <strong>Enterprise Networks</strong> with reproducible PoCs and developer-ready remediation.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5 pt-2">
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
-                href="#experience"
-                className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase font-bold text-[#05070a] bg-gradient-to-r from-[#00ff9d] to-[#00f0ff] hover:opacity-95 px-6 py-3.5 rounded-lg shadow-[0_0_25px_-5px_rgba(0,255,157,0.5)] transition-all group cursor-pointer"
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-medium text-sm transition shadow-lg shadow-white/5 group cursor-pointer"
               >
-                <span>VIEW ENGAGEMENTS</span>
+                <span>Initiate Engagement</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
               <button
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase font-semibold text-white bg-white/5 hover:bg-white/10 px-6 py-3.5 rounded-lg border border-white/15 hover:border-emerald-400/50 transition-all cursor-pointer group"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 border border-white/[0.1] font-medium text-sm transition cursor-pointer group"
               >
-                <span>GET RESUME (PDF)</span>
-                <ArrowUpRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </button>
+
+              {onOpenTerminal && (
+                <button
+                  onClick={onOpenTerminal}
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 font-mono text-xs transition cursor-pointer"
+                  title="Open Command Line Interface"
+                >
+                  <Terminal className="w-3.5 h-3.5 text-indigo-400" />
+                  <span>&gt;_ CLI</span>
+                </button>
+              )}
             </div>
 
-            {/* Status Telemetry Strip */}
-            <div className="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-4 font-mono text-[11px] text-neutral-400">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00ff9d]"></span>
-                <span className="text-slate-300">Open to Opportunities</span>
+            {/* Key Trust Signals Bento Chips */}
+            <div className="pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05] space-y-1">
+                <div className="flex items-center gap-1.5 text-xs text-indigo-400 font-mono">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>MSRC Contributor</span>
+                </div>
+                <p className="text-xs text-zinc-400">Recognized by Microsoft</p>
               </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-slate-300">MSRC Mentions 2026</span>
+
+              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05] space-y-1">
+                <div className="flex items-center gap-1.5 text-xs text-sky-400 font-mono">
+                  <Shield className="w-3.5 h-3.5" />
+                  <span>1st Place Winner</span>
+                </div>
+                <p className="text-xs text-zinc-400">National CTF Champion</p>
               </div>
-              <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="text-slate-300">1st Place CTF Winner</span>
+
+              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05] space-y-1 col-span-2 sm:col-span-1">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Zero False Positives</span>
+                </div>
+                <p className="text-xs text-zinc-400">Verified Exploitation</p>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column (Cols 8-12): Interactive Cyber Workbench */}
-          <div className="lg:col-span-5 relative space-y-3">
-            
-            {/* Workbench Tab Switcher */}
-            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#0a0f18] border border-cyan-500/20 text-xs font-mono">
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setActiveHeroTab('surface')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded text-[11px] tracking-wider transition-all cursor-pointer ${
-                    activeHeroTab === 'surface'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Radar className="w-3 h-3 text-emerald-400" />
-                  <span>SURFACE RADAR</span>
-                </button>
+          {/* Right Column: Modern Bento Visualizer Card */}
+          <div className="lg:col-span-5 relative">
+            <div className="bento-card p-4 sm:p-5 space-y-4">
+              
+              {/* Card Header & Tab Switcher */}
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                  </div>
+                  <span className="text-xs font-mono text-zinc-400 pl-2">
+                    sec-workbench.live
+                  </span>
+                </div>
 
-                <button
-                  onClick={() => setActiveHeroTab('terminal')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded text-[11px] tracking-wider transition-all cursor-pointer ${
-                    activeHeroTab === 'terminal'
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Terminal className="w-3 h-3 text-cyan-400" />
-                  <span>CLI WORKBENCH</span>
-                </button>
+                <div className="flex items-center gap-1 bg-white/[0.05] p-0.5 rounded-lg border border-white/[0.05] text-[11px] font-mono">
+                  <button
+                    onClick={() => setActiveTab('visualizer')}
+                    className={`px-2.5 py-1 rounded-md transition ${
+                      activeTab === 'visualizer'
+                        ? 'bg-white/10 text-white font-medium shadow-sm'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Target Radar
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('cli')}
+                    className={`px-2.5 py-1 rounded-md transition ${
+                      activeTab === 'cli'
+                        ? 'bg-white/10 text-white font-medium shadow-sm'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    CLI Probe
+                  </button>
+                </div>
               </div>
 
-              <span className="text-[10px] text-neutral-500 tracking-widest hidden sm:inline">
-                LIVE HUD
-              </span>
-            </div>
-
-            {/* Active Widget View */}
-            <div className="transition-all duration-300">
-              {activeHeroTab === 'surface' ? (
+              {/* Dynamic Content */}
+              {activeTab === 'visualizer' ? (
                 <AttackSurfaceVisualizer />
               ) : (
-                <TerminalWidget />
+                <div className="h-[400px] overflow-y-auto">
+                  <TerminalWidget />
+                </div>
               )}
-            </div>
 
+              {/* Card Footer Telemetry */}
+              <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-zinc-500 border-t border-white/[0.05]">
+                <span className="flex items-center gap-1.5">
+                  <Globe className="w-3 h-3 text-indigo-400" />
+                  <span>Target Scope: Staging / Authorized</span>
+                </span>
+                <span className="text-emerald-400">
+                  Mode: Non-Destructive PoC
+                </span>
+              </div>
+
+            </div>
           </div>
 
         </div>

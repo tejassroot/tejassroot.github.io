@@ -4,104 +4,96 @@ import { Briefcase, Calendar, MapPin, Award } from 'lucide-react';
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-24 sm:py-32 relative z-10 border-b border-cyan-500/15 bg-[#05080e]/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="experience" className="py-20 sm:py-28 relative z-10 border-b border-white/[0.06] bg-[#07090e]/60">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 sm:mb-20">
-          <div className="lg:col-span-4 space-y-2">
-            <div className="text-4xl sm:text-5xl font-mono font-light text-slate-600">
-              02
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-mono font-medium">
+              <span>02</span>
+              <span>•</span>
+              <span>Career Trajectory</span>
             </div>
-            <div className="text-xs font-mono tracking-[0.25em] text-[#00ff9d] uppercase font-semibold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d]"></span>
-              OPERATIONAL TRACK RECORD
-            </div>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Operational track record & security audits.
+            </h2>
           </div>
-          <div className="lg:col-span-8 flex items-end">
-            <p className="text-sm font-mono text-slate-400">
-              Client VAPT engagements, authorized bug bounty assessments, and coordinated vulnerability disclosure.
-            </p>
-          </div>
+          <p className="text-sm text-zinc-400 max-w-md font-sans">
+            Client penetration testing engagements, commercial web/network VAPT, and coordinated bug bounty discoveries.
+          </p>
         </div>
 
-        {/* Cyber Mission Cards Timeline */}
-        <div className="space-y-12 sm:space-y-16 relative">
-          {/* Subtle vertical trace line */}
-          <div className="hidden lg:block absolute left-[260px] top-6 bottom-6 w-[1px] bg-gradient-to-b from-[#00ff9d]/30 via-cyan-500/20 to-transparent" />
-
+        {/* Bento Timeline Grid */}
+        <div className="space-y-6">
           {experienceData.map((exp, idx) => {
             const isInternship = exp.type === 'Internship';
 
             return (
               <div
                 key={idx}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+                className="bento-card p-6 sm:p-8 space-y-6 hover:border-indigo-500/30 transition-all"
               >
-                {/* Col 1-3: Timeline Telemetry on Left */}
-                <div className="lg:col-span-3 space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-900 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold">
-                    <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>{exp.period.toUpperCase()}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
-                    <span>{exp.location}</span>
-                  </div>
-
-                  <div className="text-[10px] font-mono tracking-widest text-slate-500 uppercase">
-                    ENGAGEMENT 0{idx + 1} // {exp.type.toUpperCase()}
-                  </div>
-                </div>
-
-                {/* Col 4-12: High-Tech Mission Card */}
-                <div className="lg:col-span-9 p-6 sm:p-8 rounded-xl bg-[#090e18]/90 border border-white/10 hover:border-emerald-500/40 transition-all duration-300 hud-bracket-tl hud-bracket-br shadow-[0_4px_30px_rgba(0,0,0,0.6)] space-y-6 group">
-                  
-                  {/* Card Header: Role & Organization */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/5">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-bold font-sans text-white group-hover:text-emerald-300 transition-colors">
+                {/* Header row: Role, Company, Period, Award */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.06]">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
                         {exp.role}
                       </h3>
-                      <div className="flex items-center gap-2 font-mono text-xs sm:text-sm text-cyan-400 font-medium mt-1">
-                        <Briefcase className="w-3.5 h-3.5" />
-                        <span>{exp.company}</span>
-                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-zinc-300">
+                        {exp.type}
+                      </span>
                     </div>
 
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-indigo-400 mt-1.5">
+                      <span className="flex items-center gap-1.5 text-zinc-300 font-sans font-medium">
+                        <Briefcase className="w-3.5 h-3.5 text-indigo-400" />
+                        {exp.company}
+                      </span>
+                      <span className="text-zinc-600">•</span>
+                      <span className="flex items-center gap-1 text-zinc-400">
+                        <MapPin className="w-3 h-3 text-zinc-500" />
+                        {exp.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
                     {isInternship && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs self-start sm:self-auto">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
                         <Award className="w-3.5 h-3.5 text-amber-400" />
                         <span>Intern of the Month (June 2026)</span>
                       </div>
                     )}
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-zinc-400 text-xs font-mono">
+                      <Calendar className="w-3 h-3 text-zinc-500" />
+                      <span>{exp.period}</span>
+                    </div>
                   </div>
-
-                  {/* Bullet Achievements */}
-                  <ul className="space-y-3 text-sm text-slate-300 font-sans leading-relaxed">
-                    {exp.achievements.map((ach, aIdx) => (
-                      <li key={aIdx} className="flex items-start gap-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] mt-2 shrink-0 shadow-[0_0_6px_#00ff9d]"></span>
-                        <span>{ach}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Stack Chips */}
-                  <div className="pt-4 border-t border-white/5 flex flex-wrap gap-2 text-xs font-mono">
-                    {exp.skills.map((skill, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className="px-2.5 py-1 rounded bg-slate-900/80 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-
                 </div>
 
+                {/* Achievements List */}
+                <ul className="space-y-3 text-sm text-zinc-300 font-sans leading-relaxed">
+                  {exp.achievements.map((ach, aIdx) => (
+                    <li key={aIdx} className="flex items-start gap-3">
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
+                      <span>{ach}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Skills Pills */}
+                <div className="pt-4 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                  {exp.skills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-zinc-400 hover:text-white hover:border-indigo-500/40 transition"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
             );
           })}

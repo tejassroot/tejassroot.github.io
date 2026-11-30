@@ -5,85 +5,70 @@ export const StatsBar: React.FC = () => {
   const metrics = [
     { 
       value: '10+', 
-      label: 'APPLICATIONS ASSESSED', 
+      label: 'Applications Assessed', 
       sub: 'Client Web & Internal VAPT',
       icon: Globe,
-      accent: 'text-[#00ff9d]',
-      border: 'hover:border-[#00ff9d]/40',
-      glow: 'group-hover:text-[#00ff9d]'
+      accent: 'text-indigo-400',
     },
     { 
       value: '20+', 
-      label: 'VULNERABILITIES VERIFIED', 
+      label: 'Vulnerabilities Discovered', 
       sub: 'Zero false-positive standard',
       icon: ShieldAlert,
-      accent: 'text-cyan-400',
-      border: 'hover:border-cyan-400/40',
-      glow: 'group-hover:text-cyan-400'
+      accent: 'text-sky-400',
     },
     { 
       value: '15+', 
-      label: 'TARGET SCOPES TESTED', 
-      sub: 'H1 & Bugcrowd VDPs',
+      label: 'Target Scopes Tested', 
+      sub: 'HackerOne & Bugcrowd VDPs',
       icon: Target,
-      accent: 'text-amber-400',
-      border: 'hover:border-amber-400/40',
-      glow: 'group-hover:text-amber-400'
+      accent: 'text-violet-400',
     },
     { 
       value: '1st', 
-      label: 'CTF CHAMPION', 
+      label: 'CTF Champion', 
       sub: 'MGM_SOET (183 points)',
       icon: Trophy,
-      accent: 'text-yellow-400',
-      border: 'hover:border-yellow-400/40',
-      glow: 'group-hover:text-yellow-400'
+      accent: 'text-amber-400',
     },
     { 
       value: '10+', 
-      label: 'REPORTS AUTHORED', 
-      sub: 'CVSS scores & reproducible PoCs',
+      label: 'VAPT Reports Authored', 
+      sub: 'CVSS scores & PoC documentation',
       icon: FileText,
       accent: 'text-emerald-400',
-      border: 'hover:border-emerald-400/40',
-      glow: 'group-hover:text-emerald-400'
     },
   ];
 
   return (
-    <section className="py-14 sm:py-18 relative z-10 border-t border-b border-cyan-500/15 bg-[#060910]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section className="py-12 sm:py-16 relative z-10 border-t border-b border-white/[0.06] bg-[#07090e]/80 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Top Telemetry Header */}
-        <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/5 text-[10px] font-mono text-slate-500 uppercase tracking-[0.25em]">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] animate-pulse"></span>
-            <span>VERIFIED OFFENSIVE SECURITY TELEMETRY</span>
-          </span>
-          <span className="hidden sm:inline text-cyan-400">DATA INTEGRITY: 100% AUDITED</span>
-        </div>
-
-        {/* Cyber Metric Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        {/* Metric Bento Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {metrics.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div 
                 key={idx} 
-                className={`p-4 sm:p-5 rounded-xl bg-[#090d16]/80 border border-white/10 ${item.border} transition-all duration-300 group hud-bracket-tl`}
+                className="bento-card p-4 sm:p-5 flex flex-col justify-between hover:border-indigo-500/30 transition-all group"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <Icon className={`w-4 h-4 ${item.accent} opacity-80 group-hover:opacity-100 transition-opacity`} />
-                  <span className="text-[9px] font-mono text-slate-500 tracking-widest">0{idx + 1}</span>
+                  <div className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                    <Icon className={`w-4 h-4 ${item.accent}`} />
+                  </div>
+                  <span className="text-[10px] font-mono text-zinc-600">0{idx + 1}</span>
                 </div>
-                <div className={`text-3xl sm:text-4xl font-mono font-light text-white tracking-tight ${item.glow} transition-colors duration-300 mb-1`}>
-                  {item.value}
-                </div>
-                <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.15em] text-slate-300 uppercase font-semibold line-clamp-1">
-                  {item.label}
-                </div>
-                <div className="text-[10px] font-mono text-slate-400 mt-0.5">
-                  {item.sub}
+                <div>
+                  <div className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight group-hover:text-indigo-200 transition-colors">
+                    {item.value}
+                  </div>
+                  <div className="text-xs font-semibold text-zinc-300 mt-0.5 line-clamp-1 font-display">
+                    {item.label}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 mt-0.5 leading-snug">
+                    {item.sub}
+                  </div>
                 </div>
               </div>
             );

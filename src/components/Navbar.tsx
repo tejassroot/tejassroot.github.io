@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Terminal, Shield, FileText } from 'lucide-react';
+import { Menu, X, Terminal, FileText } from 'lucide-react';
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -7,14 +7,14 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { name: 'ABOUT', href: '#about', code: '01' },
-  { name: 'EXPERIENCE', href: '#experience', code: '02' },
-  { name: 'PROJECTS', href: '#projects', code: '03' },
-  { name: 'METHODOLOGY', href: '#methodology', code: '04' },
-  { name: 'SKILLS', href: '#skills', code: '05' },
-  { name: 'RESEARCH', href: '#research', code: '06' },
-  { name: 'CREDENTIALS', href: '#certifications', code: '07' },
-  { name: 'CONTACT', href: '#contact', code: '08' },
+  { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Methodology', href: '#methodology' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Research', href: '#research' },
+  { name: 'Certifications', href: '#certifications' },
+  { name: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) => {
@@ -44,36 +44,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#05070a]/85 backdrop-blur-xl border-b border-cyan-500/15 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]'
-            : 'bg-transparent py-5 sm:py-6'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between">
-          
-          {/* Brand Monogram & Live Status */}
+      <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+        <div className={`max-w-6xl mx-auto rounded-full transition-all duration-300 pointer-events-auto flex items-center justify-between px-4 sm:px-6 py-2.5 ${
+          isScrolled 
+            ? 'glass-nav bg-[#0d111a]/85 border-white/[0.12] shadow-[0_12px_40px_rgba(0,0,0,0.7)]' 
+            : 'bg-[#0d111a]/60 backdrop-blur-md border border-white/[0.08]'
+        }`}>
+          {/* Brand Monogram */}
           <a
             href="#"
             className="group flex items-center gap-3 text-white focus:outline-none"
           >
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center font-mono text-xs font-bold text-emerald-400 group-hover:border-cyan-400 group-hover:text-cyan-400 group-hover:shadow-[0_0_15px_rgba(0,255,157,0.4)] transition-all">
-              TT
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 p-[1px] shadow-sm">
+              <div className="w-full h-full rounded-full bg-[#0a0d14] flex items-center justify-center font-mono text-[11px] font-bold text-white group-hover:text-indigo-300 transition-colors">
+                TT
+              </div>
             </div>
             <div className="flex flex-col">
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-white group-hover:text-emerald-300 transition-colors">
-                TEJAS THORAT
+              <span className="text-xs sm:text-sm font-semibold tracking-tight text-white group-hover:text-indigo-200 transition-colors font-display">
+                Tejas Thorat
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[9px] font-mono text-neutral-400 tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] animate-pulse"></span>
-                <span>SEC // PENETRATION TESTER</span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Penetration Tester</span>
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav Links with Cyber HUD Brackets */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[11px] font-mono tracking-[0.18em]">
+          {/* Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/[0.05] rounded-full px-3 py-1">
             {navLinks.map((link) => {
               const sectionId = link.href.substring(1);
               const isActive = activeSection === sectionId;
@@ -82,111 +81,101 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`relative py-1 transition-all duration-200 uppercase flex items-center gap-1 group ${
+                  className={`px-3 py-1 text-xs font-medium rounded-full transition-all duration-200 ${
                     isActive
-                      ? 'text-[#00ff9d] font-semibold drop-shadow-[0_0_8px_rgba(0,255,157,0.5)]'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'bg-white/10 text-white shadow-sm font-semibold'
+                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
                   }`}
                 >
-                  <span className="text-[9px] text-neutral-600 group-hover:text-cyan-400 font-mono transition-colors">
-                    {link.code}
-                  </span>
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full" />
-                  )}
+                  {link.name}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Action Buttons */}
+          <div className="hidden sm:flex items-center gap-2">
             {onOpenTerminal && (
               <button
                 onClick={onOpenTerminal}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono tracking-wider uppercase text-neutral-300 hover:text-cyan-300 bg-white/5 hover:bg-cyan-500/10 border border-white/10 hover:border-cyan-500/40 transition-all cursor-pointer group"
-                title="Launch Terminal"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-zinc-300 bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] hover:border-indigo-500/40 hover:text-white transition cursor-pointer"
+                title="Launch Interactive Terminal"
               >
-                <Terminal className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
-                <span>TERMINAL</span>
+                <Terminal className="w-3.5 h-3.5 text-indigo-400" />
+                <span>CLI</span>
               </button>
             )}
 
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[11px] font-mono tracking-[0.15em] uppercase font-semibold text-[#05070a] bg-gradient-to-r from-[#00ff9d] to-[#00f0ff] hover:opacity-95 transition-all shadow-[0_0_20px_-3px_rgba(0,255,157,0.5)] cursor-pointer group"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-black bg-white hover:bg-zinc-200 transition font-display shadow-sm cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>RESUME</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <FileText className="w-3.5 h-3.5 text-black" />
+              <span>Resume</span>
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="flex lg:hidden items-center gap-2.5">
+          <div className="flex sm:hidden items-center gap-2">
             <button
               onClick={onOpenResume}
-              className="text-[10px] font-mono tracking-wider px-2.5 py-1 rounded bg-[#00ff9d]/10 text-[#00ff9d] border border-[#00ff9d]/30 font-semibold"
+              className="px-2.5 py-1 rounded-full text-xs font-medium text-black bg-white"
             >
-              RESUME
+              CV
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-neutral-300 hover:text-white rounded-lg bg-white/5 border border-white/10 focus:outline-none"
-              aria-label="Toggle Navigation"
+              className="p-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-zinc-300 hover:text-white focus:outline-none"
+              aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
-
         </div>
       </header>
 
-      {/* Cyber Mobile Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#05070a]/98 backdrop-blur-2xl pt-24 px-6 pb-10 flex flex-col justify-between lg:hidden animate-in fade-in duration-200">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-cyan-500/20 text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-400">
-              <span className="flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5 text-emerald-400" />
-                NAVIGATION DIRECTORY
-              </span>
-              <span className="text-cyan-400">v2.6.0</span>
+        <div className="fixed inset-0 z-40 lg:hidden bg-black/80 backdrop-blur-xl pt-24 px-6 pb-8 flex flex-col justify-between animate-in fade-in duration-200">
+          <div className="space-y-2">
+            <div className="text-[10px] uppercase font-mono tracking-wider text-zinc-500 px-3 pb-1">
+              Navigation
             </div>
-
-            <div className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-xl font-mono font-medium tracking-tight text-white hover:text-emerald-400 transition-colors flex items-center justify-between p-2 rounded hover:bg-white/5"
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-cyan-400">{link.code}</span>
-                    <span>{link.name}</span>
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-neutral-500" />
-                </a>
-              ))}
-            </div>
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white transition"
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
 
-          <div className="pt-6 border-t border-white/10 space-y-3 font-mono text-xs">
+          <div className="pt-6 border-t border-white/[0.08] space-y-3">
+            {onOpenTerminal && (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenTerminal();
+                }}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white/[0.05] border border-white/[0.1] text-sm font-mono text-zinc-200"
+              >
+                <Terminal className="w-4 h-4 text-indigo-400" />
+                <span>Launch Terminal</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className="w-full py-3 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-black font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(0,255,157,0.3)]"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white text-black font-semibold text-sm"
             >
-              <span>VIEW RESUME (PDF)</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <FileText className="w-4 h-4" />
+              <span>View Resume (PDF)</span>
             </button>
-            <div className="text-center text-[10px] text-neutral-500 tracking-wider">
-              TEJAS THORAT • AURANGABAD, MAHARASHTRA, INDIA
-            </div>
           </div>
         </div>
       )}

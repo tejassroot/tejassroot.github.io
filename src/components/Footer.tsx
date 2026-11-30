@@ -8,69 +8,66 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-14 border-t border-cyan-500/15 bg-[#04060a] font-mono text-xs text-slate-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <footer className="py-12 border-t border-white/[0.06] bg-[#07090e] text-xs text-zinc-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 pb-8 border-b border-white/5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-white/[0.06]">
           
           {/* Identity & Subtitle */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-white font-bold tracking-widest uppercase text-sm">
-              <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-white font-semibold font-display text-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span>{personalInfo.name}</span>
             </div>
-            <div className="text-[11px] text-slate-400 leading-relaxed font-sans">
+            <div className="text-xs text-zinc-400">
               Penetration Tester • Bug Hunter • Security Researcher
-            </div>
-            <div className="text-[10px] text-cyan-400">
-              AURANGABAD, MAHARASHTRA, INDIA
             </div>
           </div>
 
           {/* Social Links & Back to top */}
-          <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-wider text-slate-400">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-zinc-400">
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#00ff9d] transition-colors"
+              className="hover:text-white transition-colors"
             >
-              GITHUB
+              GitHub
             </a>
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-white transition-colors"
             >
-              LINKEDIN
+              LinkedIn
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
               className="hover:text-white transition-colors"
             >
-              EMAIL
+              Email
             </a>
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-cyan-500 text-slate-300 hover:text-white transition-all cursor-pointer ml-auto sm:ml-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] text-zinc-300 hover:text-white transition cursor-pointer ml-auto sm:ml-0"
               title="Return to Top"
             >
-              <span>TOP</span>
+              <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
 
         </div>
 
-        {/* Bottom copyright & location */}
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[10px] tracking-widest uppercase text-slate-500">
+        {/* Bottom copyright */}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-500 font-mono">
           <div>
-            © 2026 TEJAS THORAT. ALL RIGHTS RESERVED.
+            © 2026 Tejas Thorat. All rights reserved.
           </div>
-          <div className="flex items-center gap-2 text-emerald-400/80">
-            <Shield className="w-3 h-3" />
-            <span>AUTHENTICATED OFFENSIVE SECURITY RECONNAISSANCE</span>
+          <div className="flex items-center gap-1.5 text-zinc-400">
+            <Shield className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Ethical Security & Authorized Research</span>
           </div>
         </div>
 
