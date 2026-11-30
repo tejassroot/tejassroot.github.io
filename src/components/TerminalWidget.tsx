@@ -8,24 +8,31 @@ export const TerminalWidget: React.FC = () => {
   const [history, setHistory] = useState<Array<{ cmd: string; out: string | string[] }>>([]);
 
   const defaultOutputs: Record<string, string | string[]> = {
-    whoami: 'tejas-thorat (Penetration Tester | Bug Hunter | Cybersecurity Researcher)',
-    focus: 'Web Security | API Security | Network Security',
-    methodology: 'Manual Testing | Reconnaissance | Business Logic',
+    whoami: 'tejas-thorat (Penetration Tester | Web, API, Network and Cloud Security)',
+    focus: 'Web Security | API Security | Network Security | Cloud Security',
+    methodology: 'Manual Testing | Attack Surface Mapping | Business Logic | CVSS',
     status: '● Open to Cybersecurity Opportunities (VAPT / Red Team / Security Consulting)',
     tools: [
-      '• Web/API: Burp Suite Pro, Httpx, Katana, Postman',
-      '• Network: Wireshark, Nmap, Metasploit, Naabu',
-      '• Recon: Subfinder, Dnsx, JSFinder, ReconAutomator',
-      '• Scripting: Python (Asyncio), Bash, Regex, Linux CLI',
+      '• Offensive: Burp Suite Pro, Metasploit, Nmap, ffuf, gobuster, sqlmap',
+      '• Analysis: Wireshark, Nessus, OpenVAS, Kali Linux',
+      '• Recon: Subfinder, Httpx, JSFinder, ReconAutomator',
+      '• Scripting: Python, Bash, Asyncio, Linux CLI',
     ],
     certs: [
-      '[IN PROGRESS] Certified Red Team Analyst (CRTA)',
-      '[IN PROGRESS] Multi-Cloud Red Team Analyst (MCRTA)',
+      '[COMPLETED] Multi-Cloud Red Team Analyst (MCRTA) (CyberWarFare Labs)',
+      '[COMPLETED] Certified Cyber Security Analyst (C3SA) (Oct 2026)',
       '[COMPLETED] IBM Cybersecurity Fundamentals (June 2026)',
       '[COMPLETED] Cisco Ethical Hacker (May 2026)',
+      '[IN PROGRESS] Certified Red Team Analyst (CRTA)',
+    ],
+    awards: [
+      '• 1st Place (183 pts) — MGM_SOET Capture The Flag (2026)',
+      '• Microsoft MSRC Special Mentions 2026 (July 2026)',
+      '• Intern of the Month (June 2026) — Rudra Tech Services',
+      '• Hall of Fame: Microsoft, Bosch, Adore Me, Victoria\'s Secret, TU Delft, Dick\'s, Genius',
     ],
     contact: `Email: ${personalInfo.email} | Phone: ${personalInfo.phone} | Loc: ${personalInfo.location}`,
-    help: 'Available commands: whoami, focus, methodology, status, tools, certs, contact, clear',
+    help: 'Available commands: whoami, focus, methodology, status, tools, certs, awards, contact, clear',
   };
 
   const handleCommand = (e: React.FormEvent) => {

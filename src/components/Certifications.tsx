@@ -113,9 +113,9 @@ export const Certifications: React.FC = () => {
                   className="p-6 rounded-lg bg-[#0b0d11] border border-white/10 space-y-3"
                 >
                   <div className="text-[10px] font-mono text-emerald-400 tracking-widest uppercase">
-                    RIL / {honor.date}
+                    {(honor.category || 'HONOR')} / {honor.date.toUpperCase()}
                   </div>
-                  <h4 className="text-2xl font-bold font-sans text-white tracking-tight">
+                  <h4 className="text-xl sm:text-2xl font-bold font-sans text-white tracking-tight">
                     {honor.title}
                   </h4>
                   <div className="text-xs font-mono text-neutral-300 font-medium">

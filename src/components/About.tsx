@@ -3,12 +3,12 @@ import { personalInfo } from '../data/portfolioData';
 
 export const About: React.FC = () => {
   const focusAreas = [
-    { title: 'Web Security', desc: 'Broken Access Control (BAC), authentication flaws, state tampering, and OWASP Top 10 vectors.' },
-    { title: 'API Security', desc: 'REST & GraphQL authorization drift, BOLA/IDOR, schema introspection, and logic bypasses.' },
-    { title: 'Network Security', desc: 'Internal/external perimeter audits, Wireshark deep packet analysis, and enterprise wireless reviews.' },
-    { title: 'Reconnaissance', desc: 'High-speed attack-surface mapping, hidden asset correlation, and automated JS endpoint mining.' },
-    { title: 'Business Logic', desc: 'Deep human-led state-machine analysis, parameter manipulation, and race conditions.' },
-    { title: 'Attack Surface Mapping', desc: 'Subdomain discovery, port probing, cloud asset identification, and continuous ingress cataloging.' },
+    { title: 'Web Security', desc: 'Broken Access Control (BAC), IDOR, authentication flaws, and OWASP Top 10 vectors.' },
+    { title: 'API Security', desc: 'REST & GraphQL authorization bypasses, BOLA, schema introspection, and logic flaws.' },
+    { title: 'Network Security', desc: 'Internal/external perimeter audits, Wireshark packet analysis, and enterprise infrastructure reviews.' },
+    { title: 'Cloud & Active Directory', desc: 'AWS and Azure security assessments, Active Directory attacks, and red teaming methodologies.' },
+    { title: 'Attack Surface Mapping', desc: 'Subdomain discovery, port probing, hidden endpoint mining, and secret extraction.' },
+    { title: 'Business Logic & CVSS', desc: 'Deep human-led state-machine analysis, parameter manipulation, and reproducible CVSS reporting.' },
   ];
 
   return (

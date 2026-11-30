@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Printer, Copy, Check } from 'lucide-react';
+import { X, Printer, Copy, Check, Download } from 'lucide-react';
 import { 
   personalInfo, 
   experienceData, 
@@ -28,7 +28,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const handleCopyText = () => {
     const plainText = `
 TEJAS THORAT
-Penetration Tester | Bug Hunter | Cybersecurity Researcher
+${personalInfo.title}
 Location: ${personalInfo.location}
 Email: ${personalInfo.email} | Phone: ${personalInfo.phone}
 LinkedIn: ${personalInfo.linkedin} | GitHub: ${personalInfo.github}
@@ -46,6 +46,7 @@ Location: ${experienceData[0].location}
 ${experienceData[0].achievements.map(a => `• ${a}`).join('\n')}
 
 2. ${experienceData[1].role} — ${experienceData[1].company} (${experienceData[1].period})
+Location: ${experienceData[1].location}
 ${experienceData[1].achievements.map(a => `• ${a}`).join('\n')}
 
 ==================================================
@@ -78,7 +79,7 @@ Hall of Fame Recognitions: ${hallOfFameData.map(h => h.name).join(', ')}
 CERTIFICATIONS & HONORS
 ==================================================
 ${certificationsData.map(c => `• ${c.title} (${c.issuer} - ${c.status === 'In Progress' ? 'In Progress' : c.date})`).join('\n')}
-• Honor: ${honorsData[0].title} (${honorsData[0].organization}, ${honorsData[0].date})
+${honorsData.map(h => `• Honor: ${h.title} (${h.organization}, ${h.date})`).join('\n')}
 
 ==================================================
 EDUCATION
@@ -107,12 +108,21 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
           </div>
 
           <div className="flex items-center gap-3">
+            <a
+              href="./Tejas_Thorat_Resume.pdf"
+              download="Tejas_Thorat_Resume.pdf"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>DOWNLOAD PDF</span>
+            </a>
+
             <button
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono tracking-wider uppercase font-semibold bg-white text-black hover:bg-neutral-200 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>PRINT / SAVE PDF</span>
+              <span>PRINT / SAVE</span>
             </button>
 
             <button
@@ -276,9 +286,11 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
                     <span className="text-neutral-500">({c.status === 'In Progress' ? 'In Progress' : c.date})</span>
                   </li>
                 ))}
-                <li className="text-emerald-400 font-semibold pt-1">
-                  ★ {honorsData[0].title} — {honorsData[0].organization}
-                </li>
+                {honorsData.map((h, idx) => (
+                  <li key={`honor-${idx}`} className="text-emerald-400 font-semibold pt-1">
+                    ★ {h.title} — {h.organization} ({h.date})
+                  </li>
+                ))}
               </ul>
             </div>
 

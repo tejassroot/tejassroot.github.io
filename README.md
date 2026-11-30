@@ -1,7 +1,7 @@
 # Tejas Thorat — Offensive Security Portfolio
 
-> **Penetration Tester • Bug Hunter • Cybersecurity Researcher**  
-> Specialized in Web Application Security, API Penetration Testing, Network Infrastructure, and Custom Reconnaissance Tooling.
+> **Penetration Tester | Web, API, Network and Cloud Security**  
+> Specialized in Web Application Security, API Penetration Testing, Network Infrastructure, Cloud Security Testing (AWS, Azure), and Custom Reconnaissance Tooling.
 
 🔗 **Live Website:** [https://tejassroot.github.io/](https://tejassroot.github.io/)  
 📄 **Live Resume:** [https://tejassroot.github.io/Tejas_Thorat_Resume.pdf](https://tejassroot.github.io/Tejas_Thorat_Resume.pdf)
@@ -10,9 +10,9 @@
 
 ### 🛡️ Areas of Focus
 
-- **Web Application Penetration Testing (VAPT):** Deep manual validation of Broken Access Control (BAC), authentication flaws, session security, and OWASP Top 10 vulnerabilities.
-- **API Security:** REST & GraphQL endpoint assessment, BOLA/IDOR discovery, authorization boundary drift, and state manipulation.
-- **Enterprise Network & Wireless Auditing:** Internal and external perimeter analysis, deep packet analysis via Wireshark, and enterprise WiFi assessments.
+- **Web Application Penetration Testing (VAPT):** Deep manual validation of Broken Access Control (BAC), IDOR, authentication flaws, session security, and OWASP Top 10 vulnerabilities.
+- **API Security:** REST & GraphQL endpoint assessment, BOLA/IDOR discovery, authorization boundary drift, and business logic testing.
+- **Network & Cloud Security:** Internal/external perimeter testing, AWS & Azure cloud security assessments, Active Directory attacks, and Wireshark packet analysis.
 - **Attack-Surface Intelligence:** High-concurrency asset discovery, JavaScript route extraction, and automated reconnaissance pipelines.
 
 ---
@@ -21,8 +21,22 @@
 
 Active security researcher on **HackerOne** and **Bugcrowd** with 10+ valid medium- and high-severity findings reported through coordinated vulnerability disclosure.
 
-**Hall of Fame Recognitions:**  
-`Microsoft` • `Bosch` • `Adore Me` • `Victoria's Secret` • `TU Delft` • `Dick's Sporting Goods` • `Genius`
+- **Microsoft MSRC Special Mentions 2026** (July 2026)
+- **1st Place (183 points)** — MGM_SOET Capture The Flag (organized with Rudra Tech Services)
+- **Hall of Fame Recognitions:**  
+  `Microsoft` • `Bosch` • `Adore Me` • `Victoria's Secret` • `TU Delft` • `Dick's Sporting Goods` • `Genius`
+
+---
+
+### 📜 Certifications & Education
+
+- **Multi-Cloud Red Team Analyst (MCRTA)** — CyberWarFare Labs
+- **Certified Cyber Security Analyst (C3SA)** — CyberWarFare Labs
+- **IBM Cybersecurity Fundamentals** — IBM
+- **Cisco Ethical Hacker** — Cisco Networking Academy
+- **Certified Red Team Analyst (CRTA)** — CyberWarFare Labs *(In Progress)*
+- **PG Diploma in Digital and Cyber Forensics** — Government Institute of Forensic Science, Aurangabad *(Pursuing)*
+- **B.Sc. in Computer Science (Grade: A+)** — Dr. Babasaheb Ambedkar Marathwada University
 
 ---
 

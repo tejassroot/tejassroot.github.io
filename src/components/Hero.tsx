@@ -38,7 +38,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
             {/* Editorial Subtitle */}
             <p className="text-base sm:text-lg text-neutral-400 max-w-xl font-sans leading-[1.65] font-normal">
-              Penetration tester focused on web applications, APIs, enterprise networks, reconnaissance, and manual vulnerability research.
+              Penetration tester focused on web applications, APIs, networks, and cloud security, with a strong emphasis on manual vulnerability discovery and actionable remediation.
             </p>
 
             {/* CTAs */}

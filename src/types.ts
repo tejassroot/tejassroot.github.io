@@ -75,3 +75,12 @@ export interface EducationItem {
   location: string;
   details?: string;
 }
+
+export interface HonorItem {
+  title: string;
+  organization: string;
+  date: string;
+  description: string;
+  category?: string;
+  highlights?: string[];
+}
