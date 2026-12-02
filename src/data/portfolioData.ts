@@ -411,11 +411,11 @@ export const certificationsData: CertificationItem[] = [
   {
     title: 'Certified Red Team Analyst (CRTA)',
     issuer: 'CyberWarFare Labs',
-    date: 'Pursuing (2026-2027)',
-    status: 'In Progress',
+    date: 'December 2026',
+    status: 'Completed',
     description:
       'Active Directory attacks, privilege escalation, Kerberoasting, AS-REP roasting, ACL abuse, and lateral movement.',
-    badgeCode: 'CRTA-CANDIDATE',
+    badgeCode: 'CRTA-2026',
   },
   {
     title: 'Multi-Cloud Red Team Analyst (MCRTA)',

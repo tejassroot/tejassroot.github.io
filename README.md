@@ -30,11 +30,11 @@ Active security researcher on **HackerOne** and **Bugcrowd** with 10+ valid medi
 
 ### 📜 Certifications & Education
 
+- **Certified Red Team Analyst (CRTA)** — CyberWarFare Labs (December 2026)
 - **Multi-Cloud Red Team Analyst (MCRTA)** — CyberWarFare Labs
 - **Certified Cyber Security Analyst (C3SA)** — CyberWarFare Labs
 - **IBM Cybersecurity Fundamentals** — IBM
 - **Cisco Ethical Hacker** — Cisco Networking Academy
-- **Certified Red Team Analyst (CRTA)** — CyberWarFare Labs *(In Progress)*
 - **PG Diploma in Digital and Cyber Forensics** — Government Institute of Forensic Science, Aurangabad *(Pursuing)*
 - **B.Sc. in Computer Science (Grade: A+)** — Dr. Babasaheb Ambedkar Marathwada University
 

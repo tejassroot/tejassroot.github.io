@@ -19,11 +19,11 @@ export const TerminalWidget: React.FC = () => {
       '• Scripting: Python, Bash, Asyncio, Linux CLI',
     ],
     certs: [
+      '[COMPLETED] Certified Red Team Analyst (CRTA) (CyberWarFare Labs, Dec 2026)',
       '[COMPLETED] Multi-Cloud Red Team Analyst (MCRTA) (CyberWarFare Labs)',
       '[COMPLETED] Certified Cyber Security Analyst (C3SA) (Oct 2026)',
       '[COMPLETED] IBM Cybersecurity Fundamentals (June 2026)',
       '[COMPLETED] Cisco Ethical Hacker (May 2026)',
-      '[IN PROGRESS] Certified Red Team Analyst (CRTA)',
     ],
     awards: [
       '• 1st Place (183 pts) — MGM_SOET Capture The Flag (2026)',

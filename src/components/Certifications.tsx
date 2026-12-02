@@ -3,6 +3,9 @@ import { certificationsData, honorsData, educationData } from '../data/portfolio
 import { Trophy, GraduationCap, CheckCircle2, Clock } from 'lucide-react';
 
 export const Certifications: React.FC = () => {
+  const inProgressCerts = certificationsData.filter(c => c.status === 'In Progress');
+  const completedCerts = certificationsData.filter(c => c.status === 'Completed');
+
   return (
     <section id="certifications" className="py-20 sm:py-28 relative z-10 border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,7 +23,7 @@ export const Certifications: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm text-zinc-400 max-w-md font-sans">
-            Verified offensive credentials, active red team studies, cybersecurity honors, and formal digital forensics degree.
+            Verified offensive credentials, red team & cloud certifications, cybersecurity honors, and formal digital forensics degree.
           </p>
         </div>
 
@@ -31,46 +34,48 @@ export const Certifications: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Active Studies Group */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono text-indigo-400">
-                <Clock className="w-3.5 h-3.5 animate-spin" />
-                <span className="uppercase tracking-wider font-semibold">Active Studies & In-Progress</span>
-              </div>
-
+            {inProgressCerts.length > 0 && (
               <div className="space-y-3">
-                {certificationsData.filter(c => c.status === 'In Progress').map((cert, idx) => (
-                  <div
-                    key={idx}
-                    className="bento-card p-5 space-y-2.5 border-indigo-500/20 hover:border-indigo-500/40 transition-all"
-                  >
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-base font-bold text-white font-display">
-                        {cert.title}
-                      </h4>
-                      <span className="text-[10px] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20 uppercase tracking-wider font-semibold">
-                        {cert.badgeCode}
-                      </span>
+                <div className="flex items-center gap-2 text-xs font-mono text-indigo-400">
+                  <Clock className="w-3.5 h-3.5 animate-spin" />
+                  <span className="uppercase tracking-wider font-semibold">Active Studies & In-Progress</span>
+                </div>
+
+                <div className="space-y-3">
+                  {inProgressCerts.map((cert, idx) => (
+                    <div
+                      key={idx}
+                      className="bento-card p-5 space-y-2.5 border-indigo-500/20 hover:border-indigo-500/40 transition-all"
+                    >
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-base font-bold text-white font-display">
+                          {cert.title}
+                        </h4>
+                        <span className="text-[10px] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20 uppercase tracking-wider font-semibold">
+                          {cert.badgeCode}
+                        </span>
+                      </div>
+                      <div className="text-xs font-mono text-zinc-400">
+                        {cert.issuer} • {cert.date}
+                      </div>
+                      <p className="text-xs text-zinc-300 font-sans leading-relaxed font-light">
+                        {cert.description}
+                      </p>
                     </div>
-                    <div className="text-xs font-mono text-zinc-400">
-                      {cert.issuer} • {cert.date}
-                    </div>
-                    <p className="text-xs text-zinc-300 font-sans leading-relaxed font-light">
-                      {cert.description}
-                    </p>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Completed Credentials */}
-            <div className="space-y-3 pt-4 border-t border-white/[0.06]">
+            <div className={`space-y-3 ${inProgressCerts.length > 0 ? 'pt-4 border-t border-white/[0.06]' : ''}`}>
               <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span className="uppercase tracking-wider font-semibold">Completed Offensive Credentials</span>
               </div>
 
               <div className="space-y-3">
-                {certificationsData.filter(c => c.status === 'Completed').map((cert, idx) => (
+                {completedCerts.map((cert, idx) => (
                   <div
                     key={idx}
                     className="bento-card p-5 space-y-2 hover:border-emerald-500/30 transition-all"
