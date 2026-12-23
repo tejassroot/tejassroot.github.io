@@ -1,86 +1,62 @@
-export interface StatItem {
-  value: string;
-  label: string;
-  sublabel: string;
-  iconName: string;
+export interface AchievementItem {
+  id: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  badge: string;
+  featured?: boolean;
+  counterTarget?: number;
+  counterSuffix?: string;
+  iconName: 'ShieldCheck' | 'FileWarning' | 'Trophy' | 'Award';
 }
 
-export interface ExperienceRole {
+export interface ExpertiseCategory {
+  id: string;
+  title: string;
+  summary: string;
+  iconName: 'Globe' | 'Code2' | 'Cloud' | 'Radar';
+  items: string[];
+}
+
+export interface ToolItem {
+  name: string;
+  category: string;
+  purpose: string;
+  iconName: 'Bug' | 'Terminal' | 'Radar' | 'Zap' | 'Database' | 'Cpu' | 'Shield';
+}
+
+export interface ExperienceItem {
   role: string;
   company: string;
   period: string;
   location: string;
-  type: 'Full-time' | 'Internship' | 'Independent / Freelance';
-  description?: string;
-  achievements: string[];
-  skills: string[];
-}
-
-export interface SkillCategory {
-  title: string;
-  id: string;
-  iconName: string;
-  description: string;
-  skills: {
-    name: string;
-    level?: 'Advanced' | 'Proficient' | 'Core';
-    highlight?: boolean;
-  }[];
-}
-
-export interface ProjectItem {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  stack: string[];
-  highlights: string[];
-  githubUrl: string;
-  cliCommand?: string;
-  cliOutput?: string[];
-  metrics: { label: string; value: string }[];
-}
-
-export interface MethodologyStep {
-  step: string;
-  title: string;
-  summary: string;
-  details: string[];
-  deliverable: string;
-  icon: string;
-}
-
-export interface HallOfFameCompany {
-  name: string;
-  domain: string;
-  category: string;
-  description: string;
-  verified: boolean;
-  type: 'Responsible Disclosure' | 'Bug Bounty' | 'VDP';
+  recognition?: string;
+  responsibilities: string[];
 }
 
 export interface CertificationItem {
   title: string;
   issuer: string;
-  date: string;
-  status: 'Completed' | 'In Progress';
-  description: string;
-  badgeCode?: string;
+  badge: string;
 }
 
 export interface EducationItem {
   degree: string;
   institution: string;
-  period: string;
-  location: string;
-  details?: string;
+  status: string;
+  details: string;
 }
 
-export interface HonorItem {
+export interface ResearchItem {
+  id: string;
   title: string;
-  organization: string;
-  date: string;
-  description: string;
-  category?: string;
-  highlights?: string[];
+  affectedTechnology: string;
+  category: string;
+  status: string;
+  technicalOverview: string;
+  impact: string;
+  remediation: string;
+  referenceUrl?: string;
+  referenceLabel?: string;
+  isPlaceholder?: boolean;
 }

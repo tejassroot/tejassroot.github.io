@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Printer, Copy, Check, Download } from 'lucide-react';
-import { 
-  personalInfo, 
-  experienceData, 
-  skillCategories, 
-  projectsData, 
-  certificationsData, 
-  honorsData, 
-  educationData, 
-  hallOfFameData 
+import {
+  personalInfo,
+  experienceData,
+  expertiseData,
+  toolsData,
+  certificationsData,
+  educationData,
+  achievementsData,
 } from '../data/portfolioData';
 
 interface ResumeModalProps {
@@ -19,6 +18,22 @@ interface ResumeModalProps {
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -27,64 +42,54 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   const handleCopyText = () => {
     const plainText = `
-TEJAS THORAT
-${personalInfo.title}
+${personalInfo.name}
+${personalInfo.role}
 Location: ${personalInfo.location}
-Email: ${personalInfo.email} | Phone: ${personalInfo.phone}
+Availability: ${personalInfo.availability}
+Email: ${personalInfo.email}
 LinkedIn: ${personalInfo.linkedin} | GitHub: ${personalInfo.github}
 
 ==================================================
-PROFESSIONAL SUMMARY
+SUMMARY
 ==================================================
-${personalInfo.about}
+${personalInfo.intro}
 
 ==================================================
-KEY EXPERIENCE
+ACHIEVEMENTS & RECOGNITION
 ==================================================
-1. ${experienceData[0].role} — ${experienceData[0].company} (${experienceData[0].period})
-Location: ${experienceData[0].location}
-${experienceData[0].achievements.map(a => `• ${a}`).join('\n')}
-
-2. ${experienceData[1].role} — ${experienceData[1].company} (${experienceData[1].period})
-Location: ${experienceData[1].location}
-${experienceData[1].achievements.map(a => `• ${a}`).join('\n')}
+${achievementsData.map((a) => `• ${a.title} — ${a.highlight}: ${a.subtitle}`).join('\n')}
 
 ==================================================
-CORE TECHNICAL SKILLS
+EXPERIENCE
 ==================================================
-${skillCategories.map(c => `• ${c.title}: ${c.skills.map(s => s.name).join(', ')}`).join('\n')}
+${experienceData
+  .map(
+    (exp) =>
+      `${exp.role} — ${exp.company} (${exp.period})\nLocation: ${exp.location}\n${exp.responsibilities
+        .map((r) => `• ${r}`)
+        .join('\n')}`
+  )
+  .join('\n\n')}
 
 ==================================================
-FEATURED PROJECTS
+CORE EXPERTISE
 ==================================================
-1. ${projectsData[0].name}
-Stack: ${projectsData[0].stack.join(', ')}
-${projectsData[0].description}
-Highlights:
-${projectsData[0].highlights.map(h => `• ${h}`).join('\n')}
-
-2. ${projectsData[1].name}
-Stack: ${projectsData[1].stack.join(', ')}
-${projectsData[1].description}
-Highlights:
-${projectsData[1].highlights.map(h => `• ${h}`).join('\n')}
+${expertiseData.map((c) => `• ${c.title}: ${c.items.join(', ')}`).join('\n')}
 
 ==================================================
-SECURITY RESEARCH & HALL OF FAME
+TOOLS & TECHNOLOGIES
 ==================================================
-Active researcher on HackerOne and Bugcrowd with 10+ valid medium/high vulnerabilities reported.
-Hall of Fame Recognitions: ${hallOfFameData.map(h => h.name).join(', ')}
+${toolsData.map((t) => t.name).join(', ')}
 
 ==================================================
-CERTIFICATIONS & HONORS
+CERTIFICATIONS
 ==================================================
-${certificationsData.map(c => `• ${c.title} (${c.issuer} - ${c.status === 'In Progress' ? 'In Progress' : c.date})`).join('\n')}
-${honorsData.map(h => `• Honor: ${h.title} (${h.organization}, ${h.date})`).join('\n')}
+${certificationsData.map((c) => `• ${c.title} — ${c.issuer}`).join('\n')}
 
 ==================================================
 EDUCATION
 ==================================================
-${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).join('\n')}
+${educationData.map((e) => `• ${e.degree} — ${e.institution} (${e.status})`).join('\n')}
     `.trim();
 
     navigator.clipboard.writeText(plainText);
@@ -93,41 +98,48 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto">
-      
-      {/* Modal Sheet */}
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#090d15] border border-white/[0.1] rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 font-sans">
-        
-        {/* Top Control Bar */}
-        <div className="px-6 py-4 bg-white/[0.03] border-b border-white/[0.06] flex items-center justify-between no-print">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span className="font-mono text-xs tracking-wider uppercase text-white font-semibold">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 sm:p-6 overflow-y-auto print-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Resume Preview"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c0c10] border border-white/12 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 font-sans print-sheet"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-5 sm:px-6 py-3.5 bg-[#070709] border-b border-white/[0.08] flex items-center justify-between gap-3 no-print">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <span className="font-mono text-xs tracking-wider text-white font-semibold truncate">
               Tejas_Thorat_Resume.pdf
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <a
-              href="./Tejas_Thorat_Resume.pdf"
+              href={personalInfo.resumeUrl}
               download="Tejas_Thorat_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
             </a>
 
             <button
+              type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-white text-black hover:bg-zinc-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white/[0.04] text-white border border-white/12 hover:border-white/30 transition-colors cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5 text-zinc-300" />
               <span>Print</span>
             </button>
 
             <button
+              type="button"
               onClick={handleCopyText}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-zinc-300 hover:text-white border border-white/[0.08] hover:border-white/[0.2] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono text-zinc-300 hover:text-white border border-white/10 hover:border-white/25 transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -137,75 +149,89 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>Copy ATS</span>
+                  <span className="hidden sm:inline">Copy ATS</span>
                 </>
               )}
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-zinc-400 hover:text-white border border-white/[0.08] transition-colors cursor-pointer"
-              title="Close modal"
+              className="p-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
+              aria-label="Close resume modal"
+              title="Close [Esc]"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Formatted Printable Content */}
-        <div className="p-8 sm:p-12 overflow-y-auto space-y-10 scrollbar-thin text-slate-200 print-document bg-[#060910]">
-          
-          {/* Header */}
-          <div className="border-b border-white/10 pb-8 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+        <div className="p-6 sm:p-10 overflow-y-auto space-y-8 text-zinc-200 print-document bg-[#070709]">
+
+          <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1">
-              <h1 className="text-3xl sm:text-4xl font-sans font-bold text-white tracking-tight">
-                {personalInfo.name}
+              <h1 className="text-3xl font-display font-bold text-white tracking-tight">
+                {personalInfo.displayName}
               </h1>
-              <p className="text-emerald-400 font-mono text-sm font-semibold tracking-wide">
-                {personalInfo.title}
+              <p className="text-emerald-400 font-mono text-xs sm:text-sm font-semibold">
+                {personalInfo.role}
               </p>
+              <p className="text-xs text-zinc-400">{personalInfo.availability}</p>
             </div>
 
-            <div className="text-xs font-mono text-neutral-400 space-y-1 sm:text-right">
+            <div className="text-xs font-mono text-zinc-400 space-y-1 sm:text-right">
               <div>{personalInfo.location}</div>
               <div>{personalInfo.email}</div>
-              <div>{personalInfo.phone}</div>
               <div>{personalInfo.linkedin}</div>
               <div>{personalInfo.github}</div>
             </div>
           </div>
 
-          {/* Summary */}
           <div className="space-y-2">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-              PROFESSIONAL SUMMARY
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+              Summary
             </div>
-            <p className="text-sm text-neutral-300 font-sans leading-relaxed">
-              {personalInfo.about}
-            </p>
+            <p className="text-sm text-zinc-300 leading-relaxed">{personalInfo.intro}</p>
           </div>
 
-          {/* Work Experience */}
-          <div className="space-y-6">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-              WORK EXPERIENCE
+          <div className="space-y-3">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+              Achievements &amp; Recognition
+            </div>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-300">
+              {achievementsData.map((a) => (
+                <li key={a.id} className="flex items-start gap-2">
+                  <span className="text-emerald-400 font-mono">•</span>
+                  <span>
+                    <strong className="text-white">{a.title}</strong> — {a.highlight} ({a.subtitle})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-4">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+              Professional Experience
             </div>
 
             {experienceData.map((exp, idx) => (
-              <div key={idx} className="space-y-2 pt-4 border-t border-white/10 first:border-none first:pt-0">
+              <div key={idx} className="space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <div>
-                    <span className="font-bold text-white text-base font-sans">{exp.role}</span>
-                    <span className="text-neutral-400 font-mono text-xs"> — {exp.company}</span>
+                    <span className="font-bold text-white text-base">{exp.role}</span>
+                    <span className="text-zinc-400 font-mono text-xs"> — {exp.company}</span>
                   </div>
-                  <span className="text-xs font-mono text-emerald-400">{exp.period} | {exp.location}</span>
+                  <span className="text-xs font-mono text-emerald-400">
+                    {exp.period}
+                  </span>
                 </div>
 
-                <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-300 font-sans pl-2">
-                  {exp.achievements.map((ach, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-2">
-                      <span className="text-neutral-500 font-mono">—</span>
-                      <span>{ach}</span>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-300 pl-2">
+                  {exp.responsibilities.map((r, rIdx) => (
+                    <li key={rIdx} className="flex items-start gap-2">
+                      <span className="text-zinc-500 font-mono">—</span>
+                      <span>{r}</span>
                     </li>
                   ))}
                 </ul>
@@ -213,96 +239,48 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
             ))}
           </div>
 
-          {/* Technical Skills Matrix */}
           <div className="space-y-3">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-              TECHNICAL SKILLS MATRIX
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+              Core Expertise &amp; Tools
             </div>
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              {skillCategories.map((cat, idx) => (
-                <div key={idx} className="p-3 rounded bg-neutral-900/60 border border-white/10 space-y-1">
+              {expertiseData.map((cat) => (
+                <div key={cat.id} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1">
                   <span className="font-mono font-semibold text-white">{cat.title}:</span>
-                  <p className="text-neutral-400 leading-relaxed font-sans">
-                    {cat.skills.map(s => s.name).join(', ')}
-                  </p>
+                  <p className="text-zinc-400 leading-relaxed">{cat.items.join(', ')}</p>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Featured Projects */}
-          <div className="space-y-4">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-              FEATURED SECURITY PROJECTS
-            </div>
-
-            {projectsData.map((proj, idx) => (
-              <div key={idx} className="p-4 rounded bg-neutral-900/40 border border-white/10 space-y-2 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-white text-sm">{proj.name}</span>
-                  <span className="font-mono text-emerald-400 text-[11px]">Stack: {proj.stack.join(', ')}</span>
-                </div>
-                <p className="text-neutral-300 font-sans">{proj.description}</p>
-                <div className="space-y-1 pl-2 font-sans text-neutral-400">
-                  {proj.highlights.map((h, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2">
-                      <span>—</span>
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bug Bounty & Hall of Fame */}
-          <div className="space-y-3">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-              SECURITY RESEARCH & RECOGNITIONS
-            </div>
-            <p className="text-xs text-neutral-300 font-sans">
-              10+ valid vulnerabilities reported via coordinated disclosure on HackerOne and Bugcrowd.
+            <p className="text-xs font-mono text-zinc-300 pt-1">
+              Tools: {toolsData.map((t) => t.name).join(' • ')}
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {hallOfFameData.map((hof, idx) => (
-                <span key={idx} className="px-2.5 py-1 rounded bg-neutral-900 border border-white/10 text-neutral-300 text-xs font-mono">
-                  {hof.name}
-                </span>
-              ))}
-            </div>
           </div>
 
-          {/* Certifications & Education Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t border-white/10">
             <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-                CERTIFICATIONS & HONORS
+              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+                Certifications
               </div>
-              <ul className="space-y-1.5 text-xs text-neutral-300 font-mono">
-                {certificationsData.map((c, idx) => (
-                  <li key={idx} className="flex items-center justify-between">
-                    <span>• {c.title}</span>
-                    <span className="text-neutral-500">({c.status === 'In Progress' ? 'In Progress' : c.date})</span>
-                  </li>
-                ))}
-                {honorsData.map((h, idx) => (
-                  <li key={`honor-${idx}`} className="text-emerald-400 font-semibold pt-1">
-                    ★ {h.title} — {h.organization} ({h.date})
+              <ul className="space-y-1.5 text-xs text-zinc-300 font-mono">
+                {certificationsData.map((c) => (
+                  <li key={c.title}>
+                    • {c.title} ({c.issuer})
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-                EDUCATION
+              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
+                Education
               </div>
-              <ul className="space-y-2 text-xs text-neutral-300 font-sans">
-                {educationData.map((e, idx) => (
-                  <li key={idx}>
+              <ul className="space-y-2 text-xs text-zinc-300">
+                {educationData.map((e) => (
+                  <li key={e.degree}>
                     <div className="font-semibold text-white">{e.degree}</div>
-                    <div className="text-neutral-400 font-mono text-[11px]">{e.institution} ({e.period})</div>
+                    <div className="text-zinc-400 font-mono text-[11px]">
+                      {e.institution} — {e.status}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -310,7 +288,6 @@ ${educationData.map(e => `• ${e.degree} — ${e.institution} (${e.period})`).j
           </div>
 
         </div>
-
       </div>
     </div>
   );
